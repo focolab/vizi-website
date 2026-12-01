@@ -78,7 +78,8 @@
       </div>
       <p class="hero-meta">
         <span class="dot"></span>
-        vizi 1.0.0 — Linux, Windows, and macOS on Apple Silicon.
+        {%- include current-release.html -%}
+        {% if current %}vizi {{ current.version }} — {% endif %}Linux, Windows, and macOS on Apple Silicon.
       </p>
       </div><!-- /.hero-copy -->
     </div>

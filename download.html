@@ -32,10 +32,9 @@
     </div>
   </nav>
 
+  {%- include current-release.html -%}
   {%- assign rels = site.data.releases.releases -%}
-  {%- assign pub_finals = rels | where_exp: "r", "r.prerelease != true" | where_exp: "r", "r.downloads.windows" -%}
   {%- assign pub_any = rels | where_exp: "r", "r.downloads.windows" -%}
-  {%- assign current = pub_finals.first -%}
   {%- assign newest_pub = pub_any.first -%}
   {%- assign beta = false -%}
   {%- if newest_pub and newest_pub.prerelease -%}{%- assign beta = newest_pub -%}{%- endif -%}
