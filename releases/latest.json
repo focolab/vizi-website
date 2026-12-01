@@ -11,10 +11,9 @@
 # When no release is eligible this emits `{}` — Jekyll cannot skip a generated file
 # conditionally, and the app treats an unparseable feed as a quiet failed check.
 ---
-{%- assign rels = site.data.releases.releases -%}
-{%- assign pub_finals = rels | where_exp: "r", "r.prerelease != true" | where_exp: "r", "r.downloads.windows" -%}
-{%- assign pub_any = rels | where_exp: "r", "r.downloads.windows" -%}
-{%- if pub_finals.size > 0 -%}{%- assign latest = pub_finals.first -%}
+{%- include current-release.html -%}
+{%- assign pub_any = site.data.releases.releases | where_exp: "r", "r.downloads.windows" -%}
+{%- if current -%}{%- assign latest = current -%}
 {%- elsif pub_any.size > 0 -%}{%- assign latest = pub_any.first -%}
 {%- endif -%}
 {%- if latest -%}

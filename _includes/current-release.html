@@ -1,0 +1,12 @@
+{%- comment -%}
+Single source of truth for "the current public release": the newest PUBLISHED
+FINAL release that has downloads — never a pre-release, never an entry without a
+downloads block. Sets `current` for the including page to that release mapping,
+or to nil when none qualifies.
+
+The home page hero, the download page, and the update feed (releases/latest.json)
+all include this, so the version they show can never disagree. This is rule 1 of
+the feed's "latest" (see _data/releases.yml); the feed wraps a pre-release
+fallback (rule 2) around it for when no final has shipped yet.
+{%- endcomment -%}
+{%- assign current = site.data.releases.releases | where_exp: "r", "r.prerelease != true" | where_exp: "r", "r.downloads.windows" | first -%}

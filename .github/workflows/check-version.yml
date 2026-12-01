@@ -1,0 +1,48 @@
+name: check-version
+
+# Site-level guard (the counterpart to verify-plugins, which gates the catalog):
+# build the site the way Pages does, then assert the version it SHOWS is the one
+# it SERVES. After a build, the front page's version must equal the version in
+# releases/latest.json, and no built page — except the changelog's history and
+# the plugins page's per-plugin minimum — may carry a version literal from
+# _data/releases.yml other than the current release shown via the shared
+# definition (_includes/current-release.html). The GitHub Pages build itself is
+# managed by GitHub and cannot host the check, so it runs here in CI.
+on:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "_data/releases.yml"
+      - "_includes/**"
+      - "releases/latest.json"
+      - "_config.yml"
+      - "script/check-version.py"
+      - ".github/workflows/check-version.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "_data/releases.yml"
+      - "_includes/**"
+      - "releases/latest.json"
+      - "_config.yml"
+      - "script/check-version.py"
+      - ".github/workflows/check-version.yml"
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: gem install jekyll -v "~> 4.3"
+      - name: Build the site
+        run: jekyll build -d _site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Standard library only — no pip install needed for the guard.
+      - name: Version guard
+        run: python script/check-version.py _site
