@@ -64,6 +64,29 @@ releases:
     tag: "v1.0.2"
     published: "2026-12-01T07:18:11Z"
     prerelease: false
+    notes: |
+      ## New
+
+      - The Plugin Manager has a new layout, with a settings page for each plugin where you can turn its permissions on or off.
+      - When you open a file vizi cannot read, it offers to install the plugin that can.
+      - Before installing a plugin you now see its author, permissions, download size, and license.
+      - The status bar shows which reader opened your file, and lets you switch.
+      - Plugins with a newer version can be updated from the Plugin Manager.
+      - vizi can follow your computer's light or dark setting.
+      - On Windows, vizi saves a crash report you can send us.
+
+      ## Fixed
+
+      - Removing a plugin while it was reading the open file caused errors.
+      - The Open dialog did not list the formats that reader plugins support.
+      - On Linux, the Open dialog could grow wider than the screen.
+      - Files vizi could not open were all described as damaged TIFFs.
+      - A multi-file TIFF series was not read correctly after one of its files was replaced.
+      - The bounding box of a rotated ellipsoid region was too large.
+      - Explanatory text was too faint in the light theme.
+      - A panel dragged off the screen stayed off-screen on the next start.
+      - Tooltips on macOS named Ctrl where the key is Cmd.
+      - Installing a plugin failed on some Windows computers.
     downloads:
       windows: "https://downloads.vizi.science/1.0.2/vizi-1.0.2-Setup.exe"
       macos: "https://downloads.vizi.science/1.0.2/vizi-1.0.2-arm64.dmg"
