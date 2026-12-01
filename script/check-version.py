@@ -141,7 +141,8 @@ def main(argv: list[str]) -> int:
     index_path = site / "index.html"
     hv = None
     if index_path.is_file():
-        hv = hero_version(index_path.read_text())
+        index_html = index_path.read_text()
+        hv = hero_version(index_html)
         print(f"front page hero version: {hv or '(none printed)'}")
         if current is not None:
             if hv != feed_version:
@@ -150,6 +151,19 @@ def main(argv: list[str]) -> int:
         elif hv is not None:
             fails.append(f"no published final release, yet the front page prints a "
                          f"version ({hv!r}); it must stay version-free")
+        # Hero-meta line shape: one whitespace gap between the dot and the text,
+        # so the dot never butts up against "vizi"/"Linux". (A trimming Liquid
+        # tag between them once ate this space; this keeps the look fixed.)
+        gap = re.search(r'<span class="dot"></span>(\s*)(\S)', index_html)
+        if gap is None:
+            fails.append('hero-meta: could not find `<span class="dot"></span>` '
+                         "followed by text on the front page")
+        elif gap.group(1) == "":
+            fails.append("hero-meta: the dot is glued to the text "
+                         f"(`</span>{gap.group(2)}`…) — keep one space between the "
+                         "dot and the text")
+        else:
+            print("hero-meta shape: dot, whitespace, text — OK")
     else:
         fails.append(f"missing built page {index_path}")
 
