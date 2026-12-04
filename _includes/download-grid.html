@@ -17,7 +17,7 @@ so the two cannot drift.
     {%- if url %}
     {%- assign size = include.release.size[os] -%}
     <a class="btn btn-primary dl-btn" href="{{ url }}">Download</a>
-    <p class="dl-file">{{ url | split: "/" | last }}{% if size %} · {{ size | divided_by: 1048576.0 | round: 1 }} MB{% endif %}</p>
+    <p class="dl-file">{{ url | split: "/" | last }}{% if size %} · {{ size | divided_by: 1000000.0 | round: 1 }} MB{% endif %}</p>
     {%- else %}
     <a class="btn btn-primary dl-btn is-disabled" href="#" aria-disabled="true" tabindex="-1">Unavailable</a>
     {%- endif %}
