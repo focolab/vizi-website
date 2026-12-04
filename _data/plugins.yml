@@ -124,7 +124,7 @@ plugins:
     asset_url: https://github.com/focolab/vizi-quant/releases/download/v0.1.1/org.focolab.vizi_quant-0.1.1.zip
     size: 498683
     sha256: 66ed71dc1dae49d50c6292031f86d8058a54d0ce97cbad254d7e916fda3e0e97
-    permissions: [data_access]
+    permissions: [data_access, view_control]
     license: "Apache-2.0"
     author: "FOCO Lab"
     python: "3.13"
