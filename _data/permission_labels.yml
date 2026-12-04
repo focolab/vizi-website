@@ -1,0 +1,18 @@
+# Human-readable labels for plugin permission wire names, for the Plugins page.
+#
+# The wire names (data_access / contribute_rois / view_control) stay in
+# _data/plugins.yml and plugins/catalog.json unchanged — released vizi reads
+# those. Only the WORDS a visitor reads on plugins.html come from here.
+#
+# Copied verbatim from vizi's own permission titles — the plugin settings panel's
+# checkbox labels and the Plugin Manager's permission-icon tooltips:
+#   vizi/plugins/settings_panel.py (v1.0.3-staging), PERMISSION_TITLES:
+#       DATA_ACCESS: "Read the open dataset"
+#       CONTRIBUTE_ROIS: "Add regions"
+#       VIEW_CONTROL: "Control the view"
+# vizi shows "none" for a plugin that declares no permissions
+# (docs/decisions_log.md). Keep these in sync with that source if vizi renames a
+# label; the Plugins page falls back to the raw wire name for any key missing here.
+data_access: "Read the open dataset"
+contribute_rois: "Add regions"
+view_control: "Control the view"

@@ -29,6 +29,13 @@
 #               without a schema bump — 1.0.0 clients ignore keys they do not know.
 #
 # Optional per entry (schema 1):
+#   display_name  the name vizi shows the plugin under (the maintainer's naming
+#               rule: plain display names like "NWB", "Quantify", with vizi-<slug>
+#               reserved for repositories). The Plugins page headings this instead
+#               of `name` when present; ABSENT means the page falls back to `name`.
+#               WEBSITE-ONLY: it is NOT emitted to catalog.json and vizi never
+#               reads it, so the wire `name`/`id` are unaffected. (Use it when the
+#               catalog `name` is the repository name rather than the display name.)
 #   author      plain string, the person or organization that publishes the plugin
 #               (e.g. "FOCO Lab", "Jane Doe"). Shown VERBATIM in vizi 1.0.1's
 #               Install question (the "Author" line) and the plugin's About tab;
@@ -116,6 +123,7 @@ schema: 1
 plugins:
   - id: org.focolab.vizi_quant
     name: vizi-quant
+    display_name: "Quantify"
     summary: "Region quantification and plotting — measures every region on every frame, plots the traces (raw F or ΔF/F), exports tables."
     repo: https://github.com/focolab/vizi-quant
     version: "0.1.1"
