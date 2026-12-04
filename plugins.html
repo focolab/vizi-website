@@ -41,7 +41,7 @@
       {%- for p in site.data.plugins.plugins %}
       <li class="plugin{% if p.pending %} is-pending{% endif %}">
         <div class="plugin-head">
-          <h3>{{ p.name }}</h3>
+          <h3>{{ p.display_name | default: p.name }}</h3>
           {%- if p.pending %}<span class="badge-pending">Pending</span>{% endif %}
           <span class="plugin-version">{{ p.version }}</span>
           {%- if p.license %}<span class="plugin-license">{{ p.license }}</span>{% endif %}
@@ -51,7 +51,7 @@
           <span>Needs vizi&nbsp;&ge;&nbsp;{{ p.min_vizi }}</span>
           <span class="dotsep">·</span>
           <span>Access:
-            {%- for perm in p.permissions %} <code>{{ perm }}</code>{% unless forloop.last %},{% endunless %}{% endfor -%}
+            {%- for perm in p.permissions %} <code>{{ site.data.permission_labels[perm] | default: perm }}</code>{% unless forloop.last %},{% endunless %}{% endfor -%}
             {% if p.permissions.size == 0 %} <code>none</code>{% endif %}
           </span>
           <span class="dotsep">·</span>
