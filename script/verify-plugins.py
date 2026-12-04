@@ -67,7 +67,16 @@ DATA = ROOT / "_data" / "plugins.yml"
 
 REQUIRED_STR = ["id", "name", "summary", "repo", "version", "min_vizi",
                 "sdk_version", "asset_url", "sha256", "license"]
-KNOWN_PERMISSIONS = {"data_access", "contribute_rois"}  # §5 of the manifest schema
+# vizi derives the permissions an installed plugin HOLDS from its manifest: the
+# ones it declares, plus "view_control" when any panel or tool declares
+# view_targets, or any panel declares follow_targets. A catalog entry's
+# `permissions` must list exactly these (see held_permissions below), so vizi's
+# install question shows every permission the installed plugin holds. This
+# mirrors vizi's vizi/plugins/sdk/manifest.py held_permissions() and its catalog
+# writer (v1.0.3-staging); keep this rule and HELD_PERMISSIONS order in sync with it.
+VIEW_CONTROL = "view_control"
+HELD_PERMISSIONS = ("data_access", "contribute_rois", VIEW_CONTROL)  # §5, canonical order
+KNOWN_PERMISSIONS = set(HELD_PERMISSIONS)
 KNOWN_PLATFORMS = {"linux-x86_64", "macos-arm64", "windows-x86_64"}
 # SPDX ids accepted for a plugin's `license` and for a setup download's `license`.
 # GPL-2.0-with-classpath-exception is for RUNTIMES (setup_downloads), not plugins.
@@ -164,6 +173,39 @@ def manifest_reader_extensions(zip_path: Path, key: str = "extensions") -> set[s
             if isinstance(s, str) and s.strip().strip("."):
                 exts.add(normalize_ext(s))
     return exts
+
+
+def load_manifest(zip_path: Path) -> dict | None:
+    """The plugin's vizi-plugin.json as a dict (the shallowest one, the release
+    contract's <plugin-id>/ root), or None when there is no readable manifest."""
+    with zipfile.ZipFile(zip_path) as z:
+        cands = [n for n in z.namelist() if n.rsplit("/", 1)[-1] == "vizi-plugin.json"]
+        if not cands:
+            return None
+        cands.sort(key=lambda n: (n.count("/"), len(n)))  # shallowest = <plugin-id>/ root
+        raw = z.read(cands[0])
+    try:
+        data = json.loads(raw)
+    except (json.JSONDecodeError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def held_permissions(manifest: dict) -> tuple[str, ...]:
+    """Every permission the installed plugin HOLDS, in HELD_PERMISSIONS order:
+    the ones it declares, plus view_control when any panel or tool declares
+    view_targets, or any panel declares follow_targets. A vendored copy of vizi's
+    manifest.held_permissions() (vizi/plugins/sdk/manifest.py, v1.0.3-staging) —
+    what the host's install question and a catalog entry's `permissions` list."""
+    contrib = manifest.get("contributions") or {}
+    panels = [x for x in (contrib.get("panels") or []) if isinstance(x, dict)]
+    tools = [x for x in (contrib.get("tools") or []) if isinstance(x, dict)]
+    view = any(s.get("view_targets") for s in (*panels, *tools)) or any(
+        p.get("follow_targets") for p in panels)
+    declared = manifest.get("permissions") or []
+    return tuple(
+        name for name in HELD_PERMISSIONS
+        if (view if name == VIEW_CONTROL else name in declared))
 
 
 def validate_entry(p: dict, errs: list[str]) -> None:
@@ -336,6 +378,35 @@ def check_reader_suffixes_vs_manifest(p: dict, zip_path: Path, errs: list[str], 
         bits.append(f"in the manifest but not the entry: {missing}")
     errs.append(f"{where}: '{field}' does not match the asset's {label} "
                 f"(entry {sorted(catset)} vs manifest {sorted(declared)}; {'; '.join(bits)})")
+
+
+def check_permissions_vs_manifest(p: dict, zip_path: Path, errs: list[str]) -> None:
+    """Require the entry's `permissions` to equal every permission the plugin
+    HOLDS (held_permissions). Acceptance that copies only the manifest's declared
+    `permissions` misses view_control for a plugin whose panels/tools move or
+    follow the view; this catches that drift so the catalog matches the install."""
+    where = f"plugin '{p.get('id', '?')}'"
+    manifest = load_manifest(zip_path)
+    if manifest is None:
+        return  # no readable manifest — the engines check reports that
+    held = held_permissions(manifest)
+    cat = p.get("permissions")
+    if not isinstance(cat, list):
+        return  # shape already reported by validate_entry
+    catset = {x for x in cat if isinstance(x, str)}
+    if catset == set(held):
+        print(f"  {p.get('id')}: permissions match held ({list(held) or 'none'})")
+        return
+    bits = []
+    missing = [x for x in held if x not in catset]
+    extra = sorted(catset - set(held))
+    if missing:
+        bits.append(f"holds but not listed: {missing}")
+    if extra:
+        bits.append(f"listed but not held: {extra}")
+    errs.append(f"{where}: 'permissions' {sorted(catset)} do not match the permissions "
+                f"the plugin holds {list(held)} (declared + view_control from view/follow "
+                f"targets); {'; '.join(bits)}")
 
 
 def check_replaces_catalog(plugins: list, errs: list[str]) -> None:
@@ -528,6 +599,49 @@ def selftest() -> int:
         check("setup_downloads bad item rejected",
               any("'kept'" in e for e in sd_errs([{**sd_ok, "kept": "nowhere"}])))
 
+        # held_permissions — vizi's rule: declared + view_control from view/follow targets.
+        check("held: declared only, no view",
+              held_permissions({"permissions": ["data_access"]}) == ("data_access",))
+        check("held: panel view_targets -> view_control",
+              held_permissions({"permissions": ["data_access"],
+                                "contributions": {"panels": [{"view_targets": ["t"]}]}})
+              == ("data_access", "view_control"))
+        check("held: tool view_targets -> view_control",
+              held_permissions({"contributions": {"tools": [{"view_targets": ["t"]}]}})
+              == ("view_control",))
+        check("held: panel follow_targets -> view_control",
+              held_permissions({"contributions": {"panels": [{"follow_targets": ["x"]}]}})
+              == ("view_control",))
+        check("held: empty view/follow -> no view_control",
+              held_permissions({"permissions": ["contribute_rois"],
+                                "contributions": {"panels": [{"view_targets": []}]}})
+              == ("contribute_rois",))
+        check("held: canonical order data_access, contribute_rois, view_control",
+              held_permissions({"permissions": ["contribute_rois", "data_access"],
+                                "contributions": {"panels": [{"view_targets": ["t"]}]}})
+              == ("data_access", "contribute_rois", "view_control"))
+
+        def perm_errs(entry_perms, manifest):
+            entry = dict(base); entry["permissions"] = entry_perms
+            out: list[str] = []
+            import tempfile as _tf, zipfile as _zf
+            with _tf.TemporaryDirectory() as _td:
+                zp = Path(_td) / "p.zip"
+                with _zf.ZipFile(zp, "w") as z:
+                    z.writestr("p/vizi-plugin.json", json.dumps(manifest))
+                check_permissions_vs_manifest(entry, zp, out)
+            return out
+        view_mf = {"permissions": ["data_access"],
+                   "contributions": {"panels": [{"view_targets": ["t"]}]}}
+        check("permissions match held accepts",
+              perm_errs(["data_access", "view_control"], view_mf) == [])
+        check("permissions missing view_control rejected",
+              any("holds but not listed: ['view_control']" in e
+                  for e in perm_errs(["data_access"], view_mf)))
+        check("permissions with extra not-held rejected",
+              any("listed but not held" in e
+                  for e in perm_errs(["data_access", "view_control", "contribute_rois"], view_mf)))
+
     if failures:
         print(f"\nSELFTEST FAILED: {len(failures)} case(s)", file=sys.stderr)
         return 1
@@ -602,6 +716,7 @@ def main() -> int:
                                               manifest_key="extensions", label="reader formats")
             check_reader_suffixes_vs_manifest(p, tmp, errs, field="fallback_extensions",
                                               manifest_key="fallback_extensions", label="fallback reader formats")
+            check_permissions_vs_manifest(p, tmp, errs)
         except Exception as e:  # noqa: BLE001
             errs.append(f"plugin '{pid}': could not fetch/read asset_url: {e}")
         finally:
