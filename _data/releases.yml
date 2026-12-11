@@ -60,6 +60,23 @@ schema: 1
 # No public release yet. The publish workflow prepends the first entry (the
 # 1.0.0 beta) with the machine fields above; notes are added by hand later.
 releases:
+  - version: "1.0.3"
+    tag: "v1.0.3"
+    published: "2026-12-11T05:57:30Z"
+    prerelease: false
+    downloads:
+      windows: "https://downloads.vizi.science/1.0.3/vizi-1.0.3-Setup.exe"
+      macos: "https://downloads.vizi.science/1.0.3/vizi-1.0.3-arm64.dmg"
+      linux: "https://downloads.vizi.science/1.0.3/vizi-1.0.3-x86_64.AppImage"
+    sha256:
+      windows: "f54c2116d81282e28ab3434fed5b1aa913a5a263db962991a62b2a5ced2a8403"
+      macos: "431e72a70202f5a2ca504a5e61648bfb213b08bf6b1f4aecb2c302dead17f4a8"
+      linux: "47b4467cfe720976c8bc12a28f3fa28cd51ae6bbb65de58309da5b024de81b4f"
+    size:
+      windows: 77109956
+      macos: 83824393
+      linux: 116001272
+
   - version: "1.0.2"
     tag: "v1.0.2"
     published: "2026-12-01T07:18:11Z"
