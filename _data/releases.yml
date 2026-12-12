@@ -64,6 +64,27 @@ releases:
     tag: "v1.0.3"
     published: "2026-12-11T05:57:30Z"
     prerelease: false
+    notes: |
+      ## New
+
+      - You can install a plugin from a file you were given.
+      - You can add your own plugin catalogs, such as a shared lab folder.
+      - The Plugin Manager shows where each plugin came from.
+      - The export dialog shows the size of the image it will save.
+      - Delete Region is in the Edit menu.
+      - Redo also works with Ctrl+Y on Windows and Linux.
+
+      ## Fixed
+
+      - Closing vizi with a dialog open could leave it running in the background.
+      - Pressing Enter in two delete dialogs deleted regions or saved colors without a clear warning.
+      - The delete key on a Mac laptop did not remove a region.
+      - Turning on maximum projection could show a single plane.
+      - Several controls in the Display and Regions panels were cut off.
+      - A very large 3D export could crash the graphics instead of being refused.
+      - A cancelled export could delete a file that was already there.
+      - A file dropped on the window was sometimes refused.
+      - Playback and undo fixes.
     downloads:
       windows: "https://downloads.vizi.science/1.0.3/vizi-1.0.3-Setup.exe"
       macos: "https://downloads.vizi.science/1.0.3/vizi-1.0.3-arm64.dmg"
