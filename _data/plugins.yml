@@ -158,12 +158,12 @@ plugins:
     name: Bio-Formats
     summary: "Opens almost any scientific imaging format (CZI, ND2, LIF, whole-slide images and some 220 more suffixes) through Bio-Formats 8.5.0; a file with several images asks which one."
     repo: https://github.com/focolab/vizi-bioformats
-    version: "0.2.0"
+    version: "0.2.1"
     min_vizi: "1.0.0"
     sdk_version: "1.0.0"
-    asset_url: https://github.com/focolab/vizi-bioformats/releases/download/v0.2.0/org.focolab.bioformats-0.2.0.zip
-    size: 73399909
-    sha256: 72cee31b7f9f99985eea93f9718d8b232777d56a218465a708cd5b81b5800c9e
+    asset_url: https://github.com/focolab/vizi-bioformats/releases/download/v0.2.1/org.focolab.bioformats-0.2.1.zip
+    size: 73399934
+    sha256: ce426111f77f6a8933c425a5ddddecf6e07516de72b7dbd96ed5eba90edc2538
     permissions: []
     license: "GPL-3.0-only"
     author: "FOCO Lab"
