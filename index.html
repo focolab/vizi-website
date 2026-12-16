@@ -88,17 +88,56 @@
       </p>
       </div><!-- /.hero-copy -->
 
-      <div class="hero-media">
-        <div class="media-frame reveal" aria-label="vizi UI demo">
-          <video class="media-fill" autoplay muted loop playsinline preload="metadata"
-                 poster="{{ '/assets/img/vizi-demo-poster.jpg' | relative_url }}"
-                 aria-label="vizi in action — a NeuroPAL volumetric recording explored in the viewer">
-            <source src="{{ '/assets/video/vizi-demo.mp4' | relative_url }}" type="video/mp4">
+      <div class="example-tiles" aria-label="Example recordings explored in vizi — hover or tap a tile to play it">
+        <button class="example-tile" type="button" aria-label="Play the C. elegans example">
+          <video class="example-video" muted loop playsinline preload="none"
+                 poster="{{ '/assets/examples/worm-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/examples/worm.mp4' | relative_url }}" type="video/mp4">
           </video>
-        </div>
-      </div><!-- /.hero-media -->
+          <span class="example-tile-label"><em>C. elegans</em></span>
+        </button>
+        <button class="example-tile" type="button" aria-label="Play the mouse example">
+          <video class="example-video" muted loop playsinline preload="none"
+                 poster="{{ '/assets/examples/mouse-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/examples/mouse.mp4' | relative_url }}" type="video/mp4">
+          </video>
+          <span class="example-tile-label">Mouse</span>
+        </button>
+        <button class="example-tile" type="button" aria-label="Play the organoid example">
+          <video class="example-video" muted loop playsinline preload="none"
+                 poster="{{ '/assets/examples/organoid-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/examples/organoid.mp4' | relative_url }}" type="video/mp4">
+          </video>
+          <span class="example-tile-label">Organoid</span>
+        </button>
+        <button class="example-tile" type="button" aria-label="Play the zebrafish example">
+          <video class="example-video" muted loop playsinline preload="none"
+                 poster="{{ '/assets/examples/zebrafish-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/examples/zebrafish.mp4' | relative_url }}" type="video/mp4">
+          </video>
+          <span class="example-tile-label">Zebrafish</span>
+        </button>
+        <button class="example-tile" type="button" aria-label="Play the fly example">
+          <video class="example-video" muted loop playsinline preload="none"
+                 poster="{{ '/assets/examples/fly-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/examples/fly.mp4' | relative_url }}" type="video/mp4">
+          </video>
+          <span class="example-tile-label">Fly</span>
+        </button>
+      </div><!-- /.example-tiles -->
     </div>
   </header>
+
+  <section class="front-credits">
+    <div class="front-credits-inner">
+      <h2 class="front-credits-title">Example data</h2>
+      <p class="credit-line"><strong>C. elegans:</strong> Atanas et al. (2024), DANDI Archive, <a href="https://doi.org/10.48324/dandi.000776/0.241009.1509" target="_blank" rel="noopener">https://doi.org/10.48324/dandi.000776/0.241009.1509</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p class="credit-line"><strong>Fly:</strong> Brezovec, Berger, Druckmann, Clandinin (2024), DANDI Archive, <a href="https://doi.org/10.48324/dandi.000727/0.240106.0043" target="_blank" rel="noopener">https://doi.org/10.48324/dandi.000727/0.240106.0043</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p class="credit-line"><strong>Mouse:</strong> O'Connell, Flynn (2025), DANDI Archive, <a href="https://dandiarchive.org/dandiset/001546/draft" target="_blank" rel="noopener">https://dandiarchive.org/dandiset/001546/draft</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p class="credit-line"><strong>Zebrafish:</strong> Data: ZAPBench (Lueckmann et al., ICLR 2025); recording A. B. Chen, Ahrens lab, HHMI Janelia; processing Google Research. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <p class="credit-line"><strong>Organoid:</strong> BioImage Archive S-BIAD2314, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>.</p>
+    </div>
+  </section>
 
   <footer class="footer">
     <div class="footer-inner">
@@ -171,6 +210,27 @@
     } else {
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
     }
+
+    // Example tiles: with a fine pointer and motion allowed, hovering or
+    // focusing a tile enlarges it (CSS) and plays its clip; leaving pauses and
+    // returns to the first frame (the poster). On touch screens or with reduced
+    // motion, a tap/click plays or pauses it instead, and nothing enlarges.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.querySelectorAll('.example-tile').forEach((tile) => {
+      const video = tile.querySelector('video');
+      if (!video) return;
+      const play = () => { const p = video.play(); if (p) p.catch(() => {}); };
+      const stop = () => { video.pause(); try { video.currentTime = 0; } catch (e) {} };
+      if (canHover && !reduceMotion) {
+        tile.addEventListener('mouseenter', play);
+        tile.addEventListener('mouseleave', stop);
+        tile.addEventListener('focus', play);
+        tile.addEventListener('blur', stop);
+      } else {
+        tile.addEventListener('click', () => { video.paused ? play() : stop(); });
+      }
+    });
   })();
   </script>
 
