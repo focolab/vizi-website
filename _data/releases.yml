@@ -64,6 +64,27 @@ releases:
     tag: "v1.0.4"
     published: "2026-12-16T00:39:19Z"
     prerelease: false
+    notes: |
+      ## New
+
+      - **A new layout.** Panels open from a rail of labeled icons on each side of the window. Click an icon to show its panel; drag it to stack panels or float one. Drag the 2D and 3D views side by side, into tabs, or out of the window.
+      - **3D detail limit.** Keeps the 3D view smooth on large windows and high-density screens. Choose Native, High, Medium, Low or Very low in Preferences → 3D.
+      - **A suggested detail limit for your computer.** Help → Calibrate graphics measures your graphics card and suggests a limit.
+      - **2D export at the data's own resolution.** A 2D export saves the plane's own pixels whatever the size of the window, with an optional Z plane label.
+      - **Sharper slow playback.** At 1 fps and at Match acquisition, the 3D view sharpens each timepoint as it plays.
+
+      ## Fixed
+
+      - On a slow graphics card, the 3D view could stall for seconds each time the camera stopped.
+      - Closing vizi while a file was opening could crash.
+      - On macOS, Quit did nothing while the registration or start-up window was open.
+      - Region outlines in the 2D view could be left offset after a resize.
+
+      ## Changed
+
+      - The Tools menu is now Plugins, and the Annotations panel is now Regions.
+      - The Controls panel is gone: timepoint boxes are in each playback strip, and Z is on the 2D toolbar.
+      - The built-in Measure for regions is removed.
     downloads:
       windows: "https://downloads.vizi.science/1.0.4/vizi-1.0.4-Setup.exe"
       macos: "https://downloads.vizi.science/1.0.4/vizi-1.0.4-arm64.dmg"
