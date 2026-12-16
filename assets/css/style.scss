@@ -260,7 +260,9 @@ code {
   pointer-events: none;
 }
 .example-tile-label em {
-  font-style: italic;
+  font-style: italic;        // keep the italics for the species name...
+  color: #fff;               // ...but white and the same weight as the other
+  font-weight: 600;          // four labels, not the global accent-green em
 }
 @media (prefers-reduced-motion: reduce) {
   .example-tile {
