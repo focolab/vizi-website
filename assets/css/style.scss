@@ -185,6 +185,126 @@ code {
   margin: 0;
   max-width: 100%;
 }
+// ----------------------------------------------------------------------------
+// Front-page example tiles — five organism clips in the hero's media column.
+// Static poster by default; hover or keyboard focus enlarges the tile and plays
+// it (see the script in index.html). preload="none", so the page only loads the
+// five posters until a tile is played. Collapses to a stack under the hero copy
+// on narrow screens, where a tap plays instead of hover.
+// ----------------------------------------------------------------------------
+.example-tiles {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;   // two small tiles per row; the large one spans both
+  gap: 14px;
+  padding: 22px;            // headroom: the grown tile reaches into this space and its
+                            // neighbours slide into it, so nothing clips and the hero
+                            // and the credits below never reflow
+}
+.example-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  padding: 0;
+  border: 1px solid $border-2;
+  border-radius: $radius;
+  overflow: hidden;
+  background: $surface;
+  cursor: pointer;
+  transform: translate(0, 0);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.26s ease, border-color 0.26s ease;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.example-tile--large {
+  grid-column: 1 / -1;      // the vizi example, full width, in the middle row
+  grid-row: 2;
+}
+.example-tile.is-active {   // JS grows this tile and nudges the others clear of it
+  z-index: 5;
+  box-shadow: 0 22px 54px -20px rgba(60, 80, 50, 0.5);
+  border-color: $accent-bright;
+}
+.example-tile:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}
+.example-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.example-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.example-tile-label {
+  position: absolute;
+  left: 11px;
+  bottom: 9px;
+  z-index: 2;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.example-tile-label em {
+  font-style: italic;        // keep the italics for the species name...
+  color: #fff;               // ...but white and the same weight as the other
+  font-weight: 600;          // four labels, not the global accent-green em
+}
+@media (prefers-reduced-motion: reduce) {
+  .example-tile {
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+}
+@media (max-width: 560px) {
+  .example-tiles {
+    grid-template-columns: 1fr;   // stack one per row under the hero on a phone
+  }
+  .example-tile--large {
+    grid-column: 1;               // the large tile leads the stack (it is first in the DOM)
+    grid-row: auto;
+  }
+}
+// Front-page example-data credits — plain text at the foot of the page.
+.front-credits {
+  padding: clamp(32px, 5vw, 48px) clamp(20px, 5vw, 48px);
+  border-top: 1px solid $border;
+}
+.front-credits-inner {
+  max-width: $max-w;
+  margin: 0 auto;
+}
+.front-credits-title {
+  font-family: $sans;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $text;
+  margin: 0 0 12px;
+}
+.front-credits .credit-line {
+  color: $text-dim;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+.front-credits .credit-line strong {
+  color: $text-dim;
+  font-weight: 600;
+}
 // Inline hero SVG: animated logo with sequenced node-pulse.
 .hero-logo-svg {
   height: clamp(80px, 11vw, 115px);
