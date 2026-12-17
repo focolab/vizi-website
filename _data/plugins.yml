@@ -124,7 +124,7 @@ plugins:
   - id: org.focolab.vizi_quant
     name: vizi-quant
     display_name: "Quantify"
-    summary: "Region quantification and plotting — measures every region on every frame, plots the traces (raw F or ΔF/F), exports tables."
+    summary: "Measure regions across frames, plot traces (raw F or ΔF/F), and export tables."
     repo: https://github.com/focolab/vizi-quant
     version: "0.1.1"
     min_vizi: "1.0.0"
@@ -139,7 +139,7 @@ plugins:
 
   - id: org.focolab.nwb
     name: NWB
-    summary: "Opens the images in NWB (Neurodata Without Borders) files — NWBelegans NeuroPAL volumes and calcium imaging series included, with their calibration and channel names."
+    summary: "Open the images in NWB (Neurodata Without Borders) files."
     repo: https://github.com/focolab/vizi-nwb
     version: "0.1.1"
     min_vizi: "1.0.0"
@@ -156,7 +156,7 @@ plugins:
 
   - id: org.focolab.bioformats
     name: Bio-Formats
-    summary: "Opens almost any scientific imaging format (CZI, ND2, LIF, whole-slide images and some 220 more suffixes) through Bio-Formats 8.5.0; a file with several images asks which one."
+    summary: "Open almost any scientific imaging format (CZI, ND2, LIF, whole-slide images and some 220 more suffixes) through Bio-Formats 8.5.0."
     repo: https://github.com/focolab/vizi-bioformats
     version: "0.2.1"
     min_vizi: "1.0.0"
