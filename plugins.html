@@ -50,9 +50,9 @@
           <span>License: {{ p.license }}</span>
           <span class="dotsep">·</span>
           {%- endif %}
-          <span>Access:
+          <span>Permissions:
             {%- for perm in p.permissions %} <code>{{ site.data.permission_labels[perm] | default: perm }}</code>{% unless forloop.last %},{% endunless %}{% endfor -%}
-            {% if p.permissions.size == 0 %} <code>none</code>{% endif %}
+            {% if p.permissions.size == 0 %} <code>None</code>{% endif %}
           </span>
           <span class="dotsep">·</span>
           <a href="{{ p.repo }}" target="_blank" rel="noopener">Repository &rarr;</a>

@@ -1317,6 +1317,7 @@ html {
   padding: 1px 6px;
   border-radius: 4px;
   color: $text;
+  white-space: nowrap;
 }
 .plugin-meta .dotsep { color: $text-faint; }
 .plugin-note {
