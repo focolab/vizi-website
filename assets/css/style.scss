@@ -1317,8 +1317,33 @@ html {
   padding: 1px 6px;
   border-radius: 4px;
   color: $text;
+  white-space: nowrap;
 }
 .plugin-meta .dotsep { color: $text-faint; }
+.plugin-meta .plugin-repo {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+@media (max-width: 560px) {
+  .plugin-meta .plugin-repo {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+.external-icon {
+  position: relative;
+  top: 0.05em;
+  width: 0.95em;
+  height: 0.95em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .plugin-note {
   margin: 12px 0 0;
   font-size: 0.86rem;
