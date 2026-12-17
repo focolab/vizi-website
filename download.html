@@ -37,11 +37,10 @@
   {%- assign newest_pub = pub_any.first -%}
   {%- assign beta = false -%}
   {%- if newest_pub and newest_pub.prerelease -%}{%- assign beta = newest_pub -%}{%- endif -%}
-  {%- assign documented = rels | where_exp: "r", "r.notes" -%}
 
   <section class="download-hero">
     <div class="download-inner">
-      <h1>Get vizi for your platform.</h1>
+      <h1>Download vizi</h1>
 
       {%- if current %}
       <p class="download-note">
@@ -74,12 +73,6 @@
         {%- endif %}
       </div>
       {%- endif %}
-
-      {%- if documented.size > 0 %}
-      <p class="download-foot">
-        See the <a href="{{ '/changelog.html' | relative_url }}">changelog</a> for release notes.
-      </p>
-      {%- endif %}
     </div>
   </section>
 
@@ -87,7 +80,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="{{ '/assets/img/vizi.svg' | relative_url }}" alt="vizi" class="footer-logo">
-        <p class="footer-tag">A viewer for volumetric scientific image data.</p>
+        <p class="footer-tag">A superfast viewer for multidimensional scientific data.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -101,7 +94,7 @@
         </div>
       </div>
     </div>
-    <p class="footer-fine">&copy;2026 UCSF FOCOlab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
+    <p class="footer-fine">&copy;2026 UCSF FOCO Lab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
   </footer>
 
 </body>

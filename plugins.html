@@ -31,10 +31,9 @@
   </nav>
 
   <section class="plugins-page">
-    <div class="section-head reveal is-in">
-      <span class="eyebrow">Plugins</span>
-      <h2>Extend vizi with plugins.</h2>
-      <p class="section-sub">This is the list of plugin versions we have reviewed and accepted; vizi installs them from here, inside the app, under Plugins &rarr; Plugin Manager. Each version listed here is audited and accepted by hand before it appears. Anyone can submit one &mdash; see below.</p>
+    <div class="section-head section-head--wide reveal is-in">
+      <h2>Plugins</h2>
+      <p class="section-sub">vizi offers the following core plugins, which can be downloaded from the Plugin Manager in-app.</p>
     </div>
 
     <ul class="plugin-list">
@@ -44,12 +43,15 @@
           <h3>{{ p.display_name | default: p.name }}</h3>
           {%- if p.pending %}<span class="badge-pending">Pending</span>{% endif %}
           <span class="plugin-version">{{ p.version }}</span>
-          {%- if p.license %}<span class="plugin-license">{{ p.license }}</span>{% endif %}
         </div>
         <p class="plugin-summary">{{ p.summary }}</p>
         <div class="plugin-meta">
           <span>Needs vizi&nbsp;&ge;&nbsp;{{ p.min_vizi }}</span>
           <span class="dotsep">·</span>
+          {%- if p.license %}
+          <span>License: {{ p.license }}</span>
+          <span class="dotsep">·</span>
+          {%- endif %}
           <span>Access:
             {%- for perm in p.permissions %} <code>{{ site.data.permission_labels[perm] | default: perm }}</code>{% unless forloop.last %},{% endunless %}{% endfor -%}
             {% if p.permissions.size == 0 %} <code>none</code>{% endif %}
@@ -57,11 +59,6 @@
           <span class="dotsep">·</span>
           <a href="{{ p.repo }}" target="_blank" rel="noopener">Repository &rarr;</a>
         </div>
-        {%- if p.extensions and p.extensions.size > 0 %}
-        <p class="plugin-formats">Opens: {{ p.extensions | join: ", " }}</p>
-        {%- elsif p.fallback_extensions and p.fallback_extensions.size > 0 %}
-        <p class="plugin-formats">Fallback reader for {{ p.fallback_extensions.size }} formats</p>
-        {%- endif %}
         {%- if p.pending %}<p class="plugin-note">Release under review &mdash; not yet installable.</p>{% endif %}
       </li>
       {%- endfor %}
@@ -71,15 +68,8 @@
     </ul>
 
     <div class="submit-block">
-      <h3>Acceptance is optional</h3>
-      <p>A plugin does not need to be on this list to work. Acceptance only adds a plugin to this list, so that vizi can install it for you from inside the app. Anyone can build a plugin with the <a href="https://github.com/focolab/vizi-plugin-sdk" target="_blank" rel="noopener">vizi SDK</a> and extend vizi today by installing it themselves &mdash; it runs on your own machine, and nothing is submitted anywhere. See the SDK for exact implementation details.</p>
-    </div>
-
-    <div class="submit-block">
       <h3>Submit a plugin</h3>
-      <p>Email <a href="mailto:focolabdev@gmail.com">focolabdev@gmail.com</a> with the repository, the version, and the release asset. Each version is audited and accepted separately &mdash; acceptance of a new version is a new review. The release must follow the contract in the <a href="https://github.com/focolab/vizi-plugin-sdk" target="_blank" rel="noopener">vizi SDK</a>.</p>
-      <p>A plugin's minimum vizi version only rises across its accepted versions; raising it strands users still on an older vizi, so keep the plugin at its last widely-compatible version until they have upgraded.</p>
-      <p class="submit-fine">Access each plugin requests is shown above and declared in its manifest; vizi grants only what the plugin declares.</p>
+      <p>Anyone can build a plugin with the <a href="https://github.com/focolab/vizi-plugin-sdk" target="_blank" rel="noopener">vizi SDK</a> and install it themselves. To get it listed here, email <a href="mailto:focolabdev@gmail.com">focolabdev@gmail.com</a> with the repo link, version, and release file.</p>
     </div>
   </section>
 
@@ -87,7 +77,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="{{ '/assets/img/vizi.svg' | relative_url }}" alt="vizi" class="footer-logo">
-        <p class="footer-tag">A viewer for volumetric scientific image data.</p>
+        <p class="footer-tag">A superfast viewer for multidimensional scientific data.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -101,7 +91,7 @@
         </div>
       </div>
     </div>
-    <p class="footer-fine">&copy;2026 UCSF FOCOlab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
+    <p class="footer-fine">&copy;2026 UCSF FOCO Lab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
   </footer>
 
 </body>
