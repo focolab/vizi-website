@@ -1320,7 +1320,27 @@ html {
   white-space: nowrap;
 }
 .plugin-meta .dotsep { color: $text-faint; }
-.plugin-meta .plugin-repo { margin-left: auto; }
+.plugin-meta .plugin-repo {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 560px) {
+  .plugin-meta .plugin-repo {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+.external-icon {
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .plugin-note {
   margin: 12px 0 0;
   font-size: 0.86rem;
