@@ -1323,7 +1323,7 @@ html {
 .plugin-meta .plugin-repo {
   margin-left: auto;
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 5px;
 }
 @media (max-width: 560px) {
@@ -1333,11 +1333,11 @@ html {
   }
 }
 .external-icon {
-  width: 0.95em;
-  height: 0.95em;
+  width: 0.89em;
+  height: 0.89em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
