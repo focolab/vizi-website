@@ -6,7 +6,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vizi — a viewer for 4D scientific image data</title>
+  <title>vizi — a viewer for multidimensional scientific data</title>
   <meta name="description" content="{{ site.description }}">
   <meta property="og:title" content="vizi">
   <meta property="og:description" content="{{ site.description }}">
@@ -67,24 +67,21 @@
         <g class="intro-wrap intro-zbr"><path class="vlogo-node node-zbr" d="M350.99,226c-18.22,0-33-14.77-33-33s14.78-33,33-33,33,14.77,33,33-14.78,33-33,33Z"/></g>
       </svg>
       <h1 class="hero-tagline">
-        A viewer for large <em>4D scientific image data</em> — multi-channel 3D volumes over time.
+        A superfast viewer for <em>multidimensional scientific data</em>.
       </h1>
-      <p class="hero-sub">
-        Opens OME-TIFF and OME-Zarr directly, and other formats through plugins.
-        Smooth scrubbing through multi-GB recordings.
-        Voxel-perfect 3D volumetric rendering.
-        Generate gorgeous presentation and paper ready output.
-        Manual quantification and annotation tools.
-        Exports embed a provenance record of exactly what was written.
-        Extensible plug-in architecture for readers, exporters, tools, and filters.
-      </p>
+      <ul class="hero-sub">
+        <li><strong>Open and explore your files.</strong> vizi supports virtually every image format.</li>
+        <li><strong>Stay fast on big data.</strong> Scrub through multi-GB recordings without waiting for frames to load.</li>
+        <li><strong>Render in 3D.</strong> Rotate, zoom, and play your volumes over time.</li>
+        <li><strong>Measure what you see.</strong> Draw regions, follow them through time, and export traces.</li>
+      </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ '/download.html' | relative_url }}">Download for Mac/Windows/Linux</a>
       </div>
       <p class="hero-meta">
         {%- include current-release.html -%}
         <span class="dot"></span>
-        {% if current %}vizi {{ current.version }} — {% endif %}Linux, Windows, and macOS on Apple Silicon.
+        vizi{% if current %} {{ current.version }}{% endif %}
       </p>
       </div><!-- /.hero-copy -->
 
@@ -143,7 +140,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <img src="{{ '/assets/img/vizi.svg' | relative_url }}" alt="vizi" class="footer-logo">
-        <p class="footer-tag">A viewer for volumetric scientific image data.</p>
+        <p class="footer-tag">A superfast viewer for multidimensional scientific data.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -157,7 +154,7 @@
         </div>
       </div>
     </div>
-    <p class="footer-fine">&copy;2026 UCSF FOCOlab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
+    <p class="footer-fine">&copy;2026 UCSF FOCO Lab · <a href="{{ '/licenses.html' | relative_url }}">Licenses</a></p>
   </footer>
 
   <script>

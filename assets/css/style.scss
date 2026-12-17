@@ -470,6 +470,11 @@ code {
   margin: 0 0 26px;
   line-height: 1.5;
   max-width: 520px;
+  padding: 0;
+  list-style: none;
+}
+.hero-sub li + li {
+  margin-top: 8px;
 }
 .hero-sub a {
   color: $accent;
@@ -616,6 +621,9 @@ code {
   max-width: 780px;
   margin: 0 auto clamp(40px, 6vw, 60px);
   padding: 0 clamp(20px, 5vw, 48px);
+}
+.section-head--wide {
+  max-width: 960px;
 }
 .section-head h2 {
   font-family: $sans;
@@ -938,7 +946,7 @@ code {
   gap: 40px;
 }
 .footer-brand {
-  max-width: 360px;
+  max-width: 420px;
 }
 .footer-logo {
   height: 24px;
@@ -1229,11 +1237,6 @@ html {
   color: $text-faint;
   margin: 12px 0 0;
 }
-.download-foot {
-  margin: clamp(40px, 6vw, 60px) 0 0;
-  color: $text-dim;
-  font-size: 0.96rem;
-}
 @media (max-width: 720px) {
   .download-grid {
     grid-template-columns: 1fr;
@@ -1294,11 +1297,6 @@ html {
   color: $text-dim;
   margin-left: auto;
 }
-.plugin-license {
-  font-family: $mono;
-  font-size: 0.78rem;
-  color: $text-faint;
-}
 .plugin-summary {
   margin: 10px 0 14px;
   color: $text-dim;
@@ -1326,13 +1324,6 @@ html {
   font-size: 0.86rem;
   font-style: italic;
   color: $text-faint;
-}
-.plugin-formats {
-  font-family: $mono;
-  font-size: 0.84rem;
-  color: $text-dim;
-  margin: 10px 0 0;
-  letter-spacing: 0.01em;
 }
 .plugin-empty p { margin: 0; color: $text-dim; }
 .submit-block {
@@ -1372,6 +1363,9 @@ html {
   color: $text-dim;
   margin: 12px 0 0;
   word-break: break-all;
+}
+.dl-size {
+  white-space: nowrap;
 }
 .beta-block {
   margin: clamp(40px, 6vw, 60px) 0 0;
