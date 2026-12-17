@@ -1333,8 +1333,11 @@ html {
   }
 }
 .external-icon {
-  width: 0.89em;
-  height: 0.89em;
+  position: relative;
+  top: 0.095em;
+  width: 1.07em;
+  height: 1.07em;
+  overflow: visible;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
