@@ -46,18 +46,15 @@
         </div>
         <p class="plugin-summary">{{ p.summary }}</p>
         <div class="plugin-meta">
-          <span>Needs vizi&nbsp;&ge;&nbsp;{{ p.min_vizi }}</span>
-          <span class="dotsep">·</span>
           {%- if p.license %}
           <span>License: {{ p.license }}</span>
           <span class="dotsep">·</span>
           {%- endif %}
-          <span>Access:
+          <span>Permissions:
             {%- for perm in p.permissions %} <code>{{ site.data.permission_labels[perm] | default: perm }}</code>{% unless forloop.last %},{% endunless %}{% endfor -%}
-            {% if p.permissions.size == 0 %} <code>none</code>{% endif %}
+            {% if p.permissions.size == 0 %} <code>None</code>{% endif %}
           </span>
-          <span class="dotsep">·</span>
-          <a href="{{ p.repo }}" target="_blank" rel="noopener">Repository &rarr;</a>
+          <a class="plugin-repo" href="{{ p.repo }}" target="_blank" rel="noopener">Source<svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg></a>
         </div>
         {%- if p.pending %}<p class="plugin-note">Release under review &mdash; not yet installable.</p>{% endif %}
       </li>
