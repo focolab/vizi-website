@@ -193,13 +193,30 @@ code {
 // on narrow screens, where a tap plays instead of hover.
 // ----------------------------------------------------------------------------
 .example-tiles {
+  // --tile-grow: how much a hovered or focused tile grows (1.16 = 16 % larger).
+  //   The script in index.html reads it, so this is the one place to change it.
+  // --tile-ring: extra thickness of the green edge on that tile, drawn outside
+  //   its 1px border (0px = the 1px border alone, 1px = a 2px edge).
+  --tile-grow: 1.16;
+  --tile-ring: 1px;
   min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;   // two small tiles per row; the large one spans both
   gap: 14px;
-  padding: 22px;            // headroom: the grown tile reaches into this space and its
-                            // neighbours slide into it, so nothing clips and the hero
-                            // and the credits below never reflow
+  padding: 22px;
+}
+// With a mouse, reserve the room the grown tiles need inside the hero column:
+// (grow - 1) / (2 * grow) of the column at each side is exactly what the
+// full-width tile gains when it grows, so it never leaves the column at any
+// width; above and below there is room for the rows it nudges. Touch screens
+// and reduced motion never grow a tile, so they keep the plain 22px.
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .example-tiles {
+    padding-left: calc((var(--tile-grow) - 1) / (2 * var(--tile-grow)) * 100% + var(--tile-ring) * 2 + 1px);
+    padding-right: calc((var(--tile-grow) - 1) / (2 * var(--tile-grow)) * 100% + var(--tile-ring) * 2 + 1px);
+    padding-top: calc((var(--tile-grow) - 1) / (3.2 * var(--tile-grow)) * 100% + 8px);
+    padding-bottom: calc((var(--tile-grow) - 1) / (3.2 * var(--tile-grow)) * 100% + 8px);
+  }
 }
 .example-tile {
   position: relative;
@@ -223,7 +240,8 @@ code {
 }
 .example-tile.is-active {   // JS grows this tile and nudges the others clear of it
   z-index: 5;
-  box-shadow: 0 22px 54px -20px rgba(60, 80, 50, 0.5);
+  box-shadow: 0 0 0 var(--tile-ring) $accent-bright,     // thickens the green edge
+              0 22px 54px -20px rgba(60, 80, 50, 0.5);
   border-color: $accent-bright;
 }
 .example-tile:focus-visible {

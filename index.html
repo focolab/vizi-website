@@ -209,15 +209,68 @@
     }
 
     // Example tiles: with a fine pointer and motion allowed, hovering or
-    // focusing a tile grows it and plays its clip, and nudges every other tile
-    // just far enough that nothing overlaps — one consistent motion for all
-    // five, done with transforms so the hero and the credits below never move.
-    // On touch screens or with reduced motion, a tap/click plays or pauses it
-    // instead, and nothing grows or shifts.
+    // focusing a tile grows it and plays its clip. Another tile moves only if
+    // the grown tile would otherwise come within TILE_CLEAR px of it, and then
+    // only straight away from the grown tile; the pair on the far side of the
+    // large tile moves only if the large tile itself has to make room, and then
+    // only up or down, never sideways. Done with transforms, so the hero and
+    // the credits below never move. How much a tile grows (--tile-grow) and
+    // how thick its hover edge is (--tile-ring) are set in the stylesheet, next
+    // to the padding that reserves room for the growth. On touch screens or
+    // with reduced motion, a tap/click plays or pauses it instead, and nothing
+    // grows or shifts.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const tileWrap = document.querySelector('.example-tiles');
     const exampleTiles = Array.from(document.querySelectorAll('.example-tile'));
-    const TILE_SCALE = 1.08;
+    const TILE_CLEAR = 4;   // px of background always left between a grown tile and the rest
+    const tileVar = (name, fallback) => {
+      const v = tileWrap ? parseFloat(getComputedStyle(tileWrap).getPropertyValue(name)) : NaN;
+      return isFinite(v) ? v : fallback;
+    };
+    // A tile's resting box: its layout position, ignoring any transform in flight.
+    const restBox = (el) => ({ l: el.offsetLeft, t: el.offsetTop,
+                               r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight });
+    const shareRow = (p, q) => p.t < q.b && p.b > q.t;
+    const shareColumn = (p, q) => p.l < q.r && p.r > q.l;
+    // How far each tile slides when `active` grows by `grow`.
+    const pushesFor = (active, grow) => {
+      const ring = tileVar('--tile-ring', 0) * grow;
+      const a = restBox(active);
+      const ex = (grow - 1) / 2 * (a.r - a.l) + ring;     // how far the grown edges reach
+      const ey = (grow - 1) / 2 * (a.b - a.t) + ring;
+      const g = { l: a.l - ex, t: a.t - ey, r: a.r + ex, b: a.b + ey };
+      const push = new Map(exampleTiles.map((el) => [el, { x: 0, y: 0 }]));
+      // 1. A tile the grown one would crowd moves straight away from it.
+      exampleTiles.forEach((el) => {
+        if (el === active) return;
+        const o = restBox(el), p = push.get(el);
+        if (shareRow(o, a)) {
+          if (o.l >= a.r) p.x = Math.max(0, g.r + TILE_CLEAR - o.l);
+          else if (o.r <= a.l) p.x = -Math.max(0, o.r + TILE_CLEAR - g.l);
+        } else if (shareColumn(o, a)) {
+          if (o.t >= a.b) p.y = Math.max(0, g.b + TILE_CLEAR - o.t);
+          else if (o.b <= a.t) p.y = -Math.max(0, o.b + TILE_CLEAR - g.t);
+        }
+      });
+      // 2. A tile that moved up or down passes the push on to the tiles beyond
+      //    it in that direction, if it would crowd them (vertical only).
+      for (let pass = 0; pass < exampleTiles.length; pass++) {
+        exampleTiles.forEach((el) => {
+          const p = push.get(el);
+          if (el === active || !p.y) return;
+          const m = restBox(el);
+          exampleTiles.forEach((other) => {
+            if (other === active || other === el) return;
+            const o = restBox(other), q = push.get(other);
+            if (!shareColumn(o, m)) return;
+            if (p.y > 0 && o.t >= m.b) q.y = Math.max(q.y, m.b + p.y + TILE_CLEAR - o.t);
+            if (p.y < 0 && o.b <= m.t) q.y = Math.min(q.y, m.t + p.y - TILE_CLEAR - o.b);
+          });
+        });
+      }
+      return push;
+    };
     exampleTiles.forEach((tile) => {
       const video = tile.querySelector('video');
       if (!video) return;
@@ -225,20 +278,14 @@
       const stop = () => { video.pause(); try { video.currentTime = 0; } catch (e) {} };
       if (canHover && !reduceMotion) {
         const activate = () => {
-          const h = tile.getBoundingClientRect();
-          const ex = (TILE_SCALE - 1) / 2 * h.width;   // how far the grown tile's edges reach
-          const ey = (TILE_SCALE - 1) / 2 * h.height;
+          const grow = tileVar('--tile-grow', 1.08);
+          const push = pushesFor(tile, grow);
           tile.classList.add('is-active');
-          tile.style.transform = 'scale(' + TILE_SCALE + ')';
+          tile.style.transform = 'scale(' + grow + ')';
           exampleTiles.forEach((other) => {
             if (other === tile) return;
-            const r = other.getBoundingClientRect();
-            let tx = 0, ty = 0;
-            if (r.left >= h.right - 1) tx = ex;          // sits to the right -> move right
-            else if (r.right <= h.left + 1) tx = -ex;    // to the left -> move left
-            if (r.top >= h.bottom - 1) ty = ey;          // sits below -> move down
-            else if (r.bottom <= h.top + 1) ty = -ey;    // above -> move up
-            other.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+            const p = push.get(other);
+            other.style.transform = (p.x || p.y) ? 'translate(' + p.x + 'px,' + p.y + 'px)' : '';
           });
           play();
         };
